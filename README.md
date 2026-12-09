@@ -7,7 +7,7 @@
 1. ارفع هذا المجلد إلى مستودع GitHub.
 2. في Coolify أنشئ موردًا من نوع **Docker Compose** واربطه بالمستودع والفرع `main`.
 3. اضبط ملف `docker-compose.yml` بوصفه ملف Compose، واجعل خدمة `wordpress` هي الخدمة العامة على المنفذ الداخلي `80`.
-4. أضف متغيرات `.env.example` في إعدادات البيئة في Coolify. استخدم كلمات مرور طويلة وفريدة، ومفتاحًا عشوائيًا مختلفًا لكل متغير من مفاتيح WordPress.
+4. يولّد Coolify تلقائيًا كلمات مرور قاعدة البيانات (`SERVICE_PASSWORD_MYSQL` و`SERVICE_PASSWORD_MYSQLROOT`) ومفاتيح أمان WordPress (`SERVICE_PASSWORD_64_*`) وعنوان الموقع (`SERVICE_URL_WORDPRESS`) من النطاق المرتبط بخدمة `wordpress`، دون الحاجة لتفعيل خيار Buildtime. راجع [.env.example](.env.example) عند الرغبة في التخصيص أو التشغيل اليدوي خارج Coolify.
 5. قبل الإطلاق، أدخل الأسعار الحقيقية بالجنيه في `ARAB_PRICE_SILENTSYNC` و`ARAB_PRICE_GT4` و`ARAB_PRICE_POLYCHAIN`. أدخل سعر الشحن الحقيقي في `ARAB_SHIPPING_COST`.
 6. اربط نطاق الموقع بخدمة WordPress وفعّل HTTPS من Coolify. بعدها افتح الموقع وأكمل إعداد WordPress مرة واحدة.
 7. لوحة الإدارة ستعرض المنتجات بعد اكتمال التهيئة. إذا تركت أسعار المنتجات فارغة فستبقى مسودات، وإذا أدخلت أسعارًا صحيحة قبل أول تشغيل فستنشر المنتجات بهذه الأسعار.

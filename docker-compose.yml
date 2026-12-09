@@ -8,41 +8,37 @@ services:
       database:
         condition: service_healthy
     environment:
+      SERVICE_FQDN_WORDPRESS:
+      SERVICE_URL_WORDPRESS:
       WORDPRESS_DB_HOST: database:3306
       WORDPRESS_DB_NAME: ${DB_NAME:-arab_store}
       WORDPRESS_DB_USER: ${DB_USER:-arab_wp}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in Coolify}
-      WP_HOME: ${SITE_URL:?Set SITE_URL in Coolify}
-      WP_AUTH_KEY: ${WP_AUTH_KEY:?Set WP_AUTH_KEY in Coolify}
-      WP_SECURE_AUTH_KEY: ${WP_SECURE_AUTH_KEY:?Set WP_SECURE_AUTH_KEY in Coolify}
-      WP_LOGGED_IN_KEY: ${WP_LOGGED_IN_KEY:?Set WP_LOGGED_IN_KEY in Coolify}
-      WP_NONCE_KEY: ${WP_NONCE_KEY:?Set WP_NONCE_KEY in Coolify}
-      WP_AUTH_SALT: ${WP_AUTH_SALT:?Set WP_AUTH_SALT in Coolify}
-      WP_SECURE_AUTH_SALT: ${WP_SECURE_AUTH_SALT:?Set WP_SECURE_AUTH_SALT in Coolify}
-      WP_LOGGED_IN_SALT: ${WP_LOGGED_IN_SALT:?Set WP_LOGGED_IN_SALT in Coolify}
-      WP_NONCE_SALT: ${WP_NONCE_SALT:?Set WP_NONCE_SALT in Coolify}
+      WORDPRESS_DB_PASSWORD: ${SERVICE_PASSWORD_MYSQL}
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_AUTH_KEY: ${SERVICE_PASSWORD_64_AUTHKEY}
+      WORDPRESS_SECURE_AUTH_KEY: ${SERVICE_PASSWORD_64_SECUREAUTHKEY}
+      WORDPRESS_LOGGED_IN_KEY: ${SERVICE_PASSWORD_64_LOGGEDINKEY}
+      WORDPRESS_NONCE_KEY: ${SERVICE_PASSWORD_64_NONCEKEY}
+      WORDPRESS_AUTH_SALT: ${SERVICE_PASSWORD_64_AUTHSALT}
+      WORDPRESS_SECURE_AUTH_SALT: ${SERVICE_PASSWORD_64_SECUREAUTHSALT}
+      WORDPRESS_LOGGED_IN_SALT: ${SERVICE_PASSWORD_64_LOGGEDINSALT}
+      WORDPRESS_NONCE_SALT: ${SERVICE_PASSWORD_64_NONCESALT}
+      SITE_URL: ${SITE_URL:-}
       ARAB_PRICE_SILENTSYNC: ${ARAB_PRICE_SILENTSYNC:-}
       ARAB_PRICE_GT4: ${ARAB_PRICE_GT4:-}
       ARAB_PRICE_POLYCHAIN: ${ARAB_PRICE_POLYCHAIN:-}
       ARAB_SHIPPING_COST: ${ARAB_SHIPPING_COST:-}
-      WORDPRESS_TABLE_PREFIX: wp_
       WORDPRESS_CONFIG_EXTRA: |
         define('WP_ENVIRONMENT_TYPE', 'production');
         define('DISALLOW_FILE_EDIT', true);
-        define('FORCE_SSL_ADMIN', true);
-        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { $$_SERVER['HTTPS'] = 'on'; }
-        define('WP_HOME', getenv('WP_HOME'));
-        define('WP_SITEURL', WP_HOME);
-        define('WP_DEBUG', false);
         define('WP_AUTO_UPDATE_CORE', 'minor');
-        define('AUTH_KEY', getenv('WP_AUTH_KEY'));
-        define('SECURE_AUTH_KEY', getenv('WP_SECURE_AUTH_KEY'));
-        define('LOGGED_IN_KEY', getenv('WP_LOGGED_IN_KEY'));
-        define('NONCE_KEY', getenv('WP_NONCE_KEY'));
-        define('AUTH_SALT', getenv('WP_AUTH_SALT'));
-        define('SECURE_AUTH_SALT', getenv('WP_SECURE_AUTH_SALT'));
-        define('LOGGED_IN_SALT', getenv('WP_LOGGED_IN_SALT'));
-        define('NONCE_SALT', getenv('WP_NONCE_SALT'));
+        if (getenv('SITE_URL') ?: getenv('SERVICE_URL_WORDPRESS')) {
+            define('WP_HOME', rtrim(getenv('SITE_URL') ?: getenv('SERVICE_URL_WORDPRESS'), '/'));
+            define('WP_SITEURL', WP_HOME);
+            if (strpos(WP_HOME, 'https://') === 0) {
+                define('FORCE_SSL_ADMIN', true);
+            }
+        }
     volumes:
       - wordpress_uploads:/var/www/html/wp-content/uploads
     ports:
@@ -54,8 +50,8 @@ services:
     environment:
       MARIADB_DATABASE: ${DB_NAME:-arab_store}
       MARIADB_USER: ${DB_USER:-arab_wp}
-      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in Coolify}
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in Coolify}
+      MARIADB_PASSWORD: ${SERVICE_PASSWORD_MYSQL}
+      MARIADB_ROOT_PASSWORD: ${SERVICE_PASSWORD_MYSQLROOT}
     volumes:
       - database_data:/var/lib/mysql
     healthcheck:
