@@ -1,0 +1,2 @@
+<footer class="footer"><div class="wrap"><strong>العربية للخدمات الصناعية</strong><span>الصفا مول، الأردنية، مدينة العاشر من رمضان</span><a href="tel:+201001690935" dir="ltr">01001690935</a></div></footer>
+<?php wp_footer(); ?></body></html>

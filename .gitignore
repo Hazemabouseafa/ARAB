@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+wp-config.php
+wp-content/db.php
+wp-content/uploads/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
