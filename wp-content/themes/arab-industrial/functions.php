@@ -7,18 +7,29 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('arab-industrial', get_stylesheet_uri(), array(), '1.6.1');
+    $deps = wp_style_is('woocommerce-general', 'registered') ? array('woocommerce-general') : array();
+    wp_enqueue_style('arab-industrial', get_stylesheet_uri(), $deps, '1.7.0');
     if (!is_front_page()) {
         return;
     }
     wp_enqueue_script('arab-gsap', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js', array(), '3.13.0', true);
     wp_enqueue_script('arab-scrolltrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js', array('arab-gsap'), '3.13.0', true);
     wp_enqueue_script('arab-lenis', 'https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js', array(), '1.3.11', true);
-    wp_enqueue_script('arab-site', get_theme_file_uri('assets/site.js'), array('arab-scrolltrigger','arab-lenis'), '1.6.1', true);
+    wp_enqueue_script('arab-site', get_theme_file_uri('assets/site.js'), array('arab-scrolltrigger','arab-lenis'), '1.7.0', true);
     foreach (array('arab-gsap','arab-scrolltrigger','arab-lenis','arab-site') as $handle) {
         wp_script_add_data($handle, 'strategy', 'defer');
     }
+}, 99);
+
+add_filter('woocommerce_output_related_products_args', function ($args) {
+    $args['posts_per_page'] = 3;
+    $args['columns']        = 3;
+    return $args;
 });
+
+add_filter('woocommerce_currency_symbol', function ($symbol, $currency) {
+    return 'EGP' === $currency ? 'ج.م' : $symbol;
+}, 10, 2);
 
 // Provide bundled photography for the three starter SKUs until the store assigns media.
 function arab_starter_photo_id( $product ) {
@@ -39,10 +50,10 @@ function arab_starter_photo_markup( $product, $asset, $full ) {
     $full_url_attr = esc_url( $full_url );
     $alt = esc_attr( $product->get_name() );
     if ( $full ) {
-        return '<figure class="buy-photo"><a href="' . $full_url_attr . '"><img src="' . $full_url_attr
+        return '<div class="woocommerce-product-gallery__image buy-photo"><a href="' . $full_url_attr . '"><img src="' . $full_url_attr
             . '" srcset="' . esc_url( $card_url ) . ' 600w, ' . $full_url_attr
-            . ' 1440w" sizes="(max-width: 650px) 100vw, 50vw" width="1440" height="960" alt="' . $alt
-            . '"></a><figcaption>اضغط لعرض الصورة بالحجم الكامل</figcaption></figure>';
+            . ' 1440w" sizes="(max-width: 768px) 100vw, 50vw" width="1440" height="960" alt="' . $alt
+            . '"></a><p class="buy-photo-caption">اضغط لعرض الصورة بالحجم الكامل</p></div>';
     }
     return '<img src="' . esc_url( $card_url ) . '" width="600" height="400" loading="lazy" decoding="async" alt="' . $alt . '">';
 }
