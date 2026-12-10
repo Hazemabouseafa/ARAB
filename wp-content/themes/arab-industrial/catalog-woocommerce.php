@@ -23,6 +23,7 @@ if (!$items) {
       <a class="product-photo" style="display:block" href="<?php echo esc_url($item->get_permalink()); ?>"><?php echo wp_kses_post($item->get_image('woocommerce_thumbnail', array('loading' => 'lazy'))); ?></a>
       <div class="product-content">
         <h3><a href="<?php echo esc_url($item->get_permalink()); ?>"><?php echo esc_html($item->get_name()); ?></a></h3>
+        <p><?php echo esc_html(wp_strip_all_tags($item->get_short_description())); ?></p>
         <span class="price-tag"><?php echo wp_kses_post($item->get_price_html()); ?></span>
         <a class="card-link" href="<?php echo esc_url($item->get_permalink()); ?>">عرض المنتج <span aria-hidden="true">↖</span></a>
       </div>

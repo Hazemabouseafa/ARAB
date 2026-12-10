@@ -251,3 +251,39 @@ add_action(
 	},
 	30
 );
+
+add_action(
+	'init',
+	static function () {
+		if ( ! class_exists( 'WooCommerce' ) || '1' === get_option( 'arab_product_copy_version' ) ) {
+			return;
+		}
+
+		$descriptions = array(
+			'AR-SILENTSYNC' => array(
+				'سير توقيت بأسنان مائلة لنقل الحركة المتزامنة. طابق كود السير وطوله وعرضه قبل الطلب.',
+				'<h2>عن المنتج</h2><p>سير توقيت ContiTech SilentSync بأسنان مائلة، مخصص لأنظمة نقل الحركة المتزامنة.</p><h2>اختيار المقاس</h2><p>تتوفر السيور بأكواد وأطوال وعروض مختلفة. راجع الكود المطبوع على السير القديم، وأرسل صورة له للتأكد من المقاس المناسب قبل الطلب.</p>',
+			),
+			'AR-GT4' => array(
+				'سير توقيت مسنّن من Gates لأنظمة نقل الحركة الصناعية. المقاسات تختلف حسب كود السير.',
+				'<h2>عن المنتج</h2><p>سير توقيت Gates PowerGrip GT4 للاستخدام في أنظمة نقل الحركة. تتوفر منه مقاسات متعددة.</p><h2>اختيار المقاس</h2><p>طابق كود السير وعدد الأسنان والطول والعرض مع القطعة المطلوبة. أرسل صورة العلامات المطبوعة أو الكود قبل الطلب للتأكد من التوافق.</p>',
+			),
+			'AR-POLYCHAIN' => array(
+				'سير توقيت صناعي من عائلة Gates Poly Chain GT Carbon. اختر المقاس حسب كود السير الأصلي.',
+				'<h2>عن المنتج</h2><p>سير توقيت صناعي من عائلة Gates Poly Chain GT Carbon. يختلف المقاس ورقم الجزء حسب التطبيق.</p><h2>اختيار المقاس</h2><p>راجع رقم الجزء وكود السير الأصلي، ولا تعتمد على الاسم التجاري وحده. أرسل الكود أو صورة السير مع المقاس المطلوب للتأكد من التوافق والتوفر.</p>',
+			),
+		);
+		foreach ( $descriptions as $sku => $copy ) {
+			$product_id = wc_get_product_id_by_sku( $sku );
+			$product    = $product_id ? wc_get_product( $product_id ) : false;
+			if ( ! $product ) {
+				continue;
+			}
+			$product->set_short_description( $copy[0] );
+			$product->set_description( $copy[1] );
+			$product->save();
+		}
+		update_option( 'arab_product_copy_version', '1' );
+	},
+	31
+);
