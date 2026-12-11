@@ -35,6 +35,12 @@ function arab_store_apply_arabic_defaults() {
 	update_option( 'woocommerce_enable_guest_checkout', 'yes' );
 	update_option( 'woocommerce_calc_taxes', 'no' );
 	update_option( 'woocommerce_coming_soon', 'no' );
+	update_option( 'woocommerce_thumbnail_cropping', 'uncropped' );
+
+	$uncat = get_term_by( 'slug', 'uncategorized', 'product_cat' );
+	if ( $uncat && 'Uncategorized' === $uncat->name ) {
+		wp_update_term( $uncat->term_id, 'product_cat', array( 'name' => 'عام' ) );
+	}
 
 	$cod = get_option( 'woocommerce_cod_settings', array() );
 	if ( ! is_array( $cod ) || empty( $cod['title'] ) || 'Cash on delivery' === $cod['title'] ) {
@@ -306,6 +312,12 @@ add_action(
 				$product->set_status( 'publish' );
 				$product->save();
 			}
+		}
+
+		update_option( 'woocommerce_thumbnail_cropping', 'uncropped' );
+		$uncat = get_term_by( 'slug', 'uncategorized', 'product_cat' );
+		if ( $uncat && 'Uncategorized' === $uncat->name ) {
+			wp_update_term( $uncat->term_id, 'product_cat', array( 'name' => 'عام' ) );
 		}
 
 		update_option( 'arab_store_whatsapp_catalog_version', '1' );

@@ -182,14 +182,14 @@ add_action( 'wp_enqueue_scripts', function () {
 			}
 		)
 	);
-	wp_enqueue_style( 'arab-industrial', get_stylesheet_uri(), $deps, '1.8.0' );
+	wp_enqueue_style( 'arab-industrial', get_stylesheet_uri(), $deps, '1.8.1' );
 	if ( ! is_front_page() ) {
 		return;
 	}
 	wp_enqueue_script( 'arab-gsap', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js', array(), '3.13.0', true );
 	wp_enqueue_script( 'arab-scrolltrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js', array( 'arab-gsap' ), '3.13.0', true );
 	wp_enqueue_script( 'arab-lenis', 'https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js', array(), '1.3.11', true );
-	wp_enqueue_script( 'arab-site', get_theme_file_uri( 'assets/site.js' ), array( 'arab-scrolltrigger', 'arab-lenis' ), '1.8.0', true );
+	wp_enqueue_script( 'arab-site', get_theme_file_uri( 'assets/site.js' ), array( 'arab-scrolltrigger', 'arab-lenis' ), '1.8.1', true );
 	foreach ( array( 'arab-gsap', 'arab-scrolltrigger', 'arab-lenis', 'arab-site' ) as $handle ) {
 		wp_script_add_data( $handle, 'strategy', 'defer' );
 	}
@@ -244,6 +244,10 @@ add_action( 'woocommerce_single_product_summary', 'arab_render_single_whatsapp_b
 
 add_filter( 'single_product_archive_thumbnail_size', static function () {
 	return 'medium_large';
+} );
+
+add_filter( 'woocommerce_gallery_image_size', static function () {
+	return 'large';
 } );
 
 add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
