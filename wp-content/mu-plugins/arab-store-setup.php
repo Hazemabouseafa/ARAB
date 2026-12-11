@@ -86,7 +86,7 @@ function arab_store_apply_arabic_defaults() {
 	} else {
 		$front_id = $front_page->ID;
 	}
-	if ( ! is_wp_error( $front_id ) && 'page' !== get_option( 'show_on_front' ) ) {
+	if ( ! is_wp_error( $front_id ) && ( 'page' !== get_option( 'show_on_front' ) || ! (int) get_option( 'page_on_front' ) ) ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $front_id );
 	}
@@ -194,19 +194,14 @@ add_action(
 					if ( $product_id ) {
 						continue;
 					}
-					$price     = getenv( $details[3] );
-					$has_price = is_string( $price ) && preg_match( '/^\d+(\.\d{1,2})?$/', $price );
 					$product   = new WC_Product_Simple();
 					$product->set_name( $details[1] );
 					$product->set_slug( $details[2] );
 					$product->set_sku( $details[0] );
-					$product->set_status( $has_price ? 'publish' : 'draft' );
+					$product->set_status( 'publish' );
 					$product->set_catalog_visibility( 'visible' );
 					$product->set_short_description( $details[4] );
 					$product->set_description( $details[4] );
-					if ( $has_price ) {
-						$product->set_regular_price( $price );
-					}
 					$product->set_stock_status( 'instock' );
 					$product->set_category_ids( array( $category_id ) );
 					$product->save();
@@ -286,4 +281,34 @@ add_action(
 		update_option( 'arab_product_copy_version', '1' );
 	},
 	31
+);
+
+add_action(
+	'init',
+	static function () {
+		if ( ! class_exists( 'WooCommerce' ) || '1' === get_option( 'arab_store_whatsapp_catalog_version' ) ) {
+			return;
+		}
+
+		$front_page = get_page_by_path( 'home' );
+		if ( $front_page && ( 'page' !== get_option( 'show_on_front' ) || ! (int) get_option( 'page_on_front' ) ) ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', $front_page->ID );
+		}
+
+		foreach ( array( 'AR-SILENTSYNC', 'AR-GT4', 'AR-POLYCHAIN' ) as $sku ) {
+			$product_id = wc_get_product_id_by_sku( $sku );
+			$product    = $product_id ? wc_get_product( $product_id ) : false;
+			if ( ! $product ) {
+				continue;
+			}
+			if ( 'draft' === $product->get_status() ) {
+				$product->set_status( 'publish' );
+				$product->save();
+			}
+		}
+
+		update_option( 'arab_store_whatsapp_catalog_version', '1' );
+	},
+	32
 );
