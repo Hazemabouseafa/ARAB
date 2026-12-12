@@ -1,6 +1,6 @@
 /*
 Theme Name: ARAB Industrial
-Version: 1.8.1
+Version: 1.9.0
 Description: Arabic industrial storefront for ARAB Industrial Services.
 Text Domain: arab-industrial
 */
@@ -122,6 +122,59 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
 .title-photo{background:transparent;border-radius:0}.title-photo img{filter:drop-shadow(0 8px 9px #0008)}
 
 /* WooCommerce product grids, single product, related products, and WhatsApp buy UI */
+:root {
+  --card-radius: 10px;
+  --media-ratio: 3 / 2;
+  --wc-columns: 3;
+}
+.top,
+.site-header,
+.footer {
+  background: var(--night);
+}
+.quote {
+  background: var(--night);
+  background: color-mix(in srgb, var(--night) 90%, #fff);
+}
+.strip {
+  background: var(--night);
+  background: color-mix(in srgb, var(--night) 92%, #fff);
+}
+.hero-wordmark {
+  background: var(--night);
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--night) 76%, #fff) 0%, color-mix(in srgb, var(--night) 90%, #fff) 47%, var(--night) 78%);
+}
+.hero-wordmark .eyebrow {
+  color: color-mix(in srgb, var(--gold) 74%, #fff);
+}
+.hero h1 em {
+  color: var(--gold);
+}
+.primary {
+  background: var(--gold);
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--gold) 82%, #fff);
+}
+.nav nav li {
+  list-style: none;
+}
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-links a:hover {
+  color: var(--gold);
+}
+.footer-note {
+  width: 100%;
+  font-size: 13px;
+  opacity: .85;
+}
 .home-editor-content {
   padding-block: 42px 12px;
 }
@@ -131,9 +184,16 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
 .home-editor-content > :last-child {
   margin-bottom: 0;
 }
+.catalog .products {
+  grid-template-columns: repeat(var(--wc-columns, 3), minmax(0, 1fr));
+}
 .catalog .product {
   display: flex;
   flex-direction: column;
+  border-radius: var(--card-radius, 10px);
+}
+.catalog .product-photo {
+  aspect-ratio: var(--media-ratio, 3 / 2);
 }
 .catalog .product-content {
   display: flex;
@@ -151,9 +211,9 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
 }
 .card-buy,
 .woocommerce ul.products li.product .button.arab-whatsapp-buy {
-  background: #10151c;
+  background: var(--night);
   color: var(--gold);
-  border: 1px solid #2b3440;
+  border: 1px solid color-mix(in srgb, var(--night) 75%, #fff);
   border-radius: 8px;
   min-height: 44px;
   padding: 9px 16px;
@@ -233,7 +293,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
 .woocommerce ul.products[class*="columns-"],
 .woocommerce-page ul.products[class*="columns-"] {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--wc-columns, 3), minmax(0, 1fr));
   gap: 18px;
   width: 100%;
   margin: 0;
@@ -254,7 +314,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
   padding: 16px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--card-radius, 10px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -286,7 +346,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
   display: block;
   width: 100%;
   max-width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: var(--media-ratio, 3 / 2);
   height: auto;
   object-fit: contain;
   object-position: center;
@@ -363,7 +423,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
 .woocommerce-page div.product div.images .woocommerce-product-gallery__wrapper {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--card-radius, 10px);
   overflow: hidden;
   padding: 12px;
 }
@@ -375,7 +435,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
 .woocommerce div.product div.images img,
 .woocommerce-page div.product div.images img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: var(--media-ratio, 3 / 2);
   height: auto;
   object-fit: contain;
   background: #fff;
@@ -384,7 +444,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
 .woocommerce div.product div.summary {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--card-radius, 10px);
   padding: clamp(18px, 3vw, 28px);
 }
 .woocommerce div.product .product_title {
@@ -405,7 +465,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
   margin-top: 8px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--card-radius, 10px);
   padding: clamp(16px, 2.5vw, 24px);
 }
 .woocommerce .woocommerce-result-count,
@@ -441,6 +501,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
   background: #fff;
 }
 @media (max-width: 850px) {
+  .catalog .products,
   .woocommerce ul.products,
   .woocommerce-page ul.products,
   .woocommerce ul.products[class*="columns-"],
@@ -457,6 +518,7 @@ h2{font-size:clamp(29px,4vw,48px);font-weight:750;line-height:1.35}
   }
 }
 @media (max-width: 610px) {
+  .catalog .products,
   .woocommerce ul.products,
   .woocommerce-page ul.products,
   .woocommerce ul.products[class*="columns-"],
