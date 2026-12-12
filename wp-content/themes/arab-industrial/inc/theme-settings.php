@@ -172,6 +172,19 @@ function arab_get_all_theme_settings() {
 }
 
 /**
+ * Rewrite local /wp-content/ URLs to match the active domain and HTTPS scheme.
+ */
+function arab_normalize_local_url( $url ) {
+	if ( ! is_string( $url ) || '' === $url ) {
+		return $url;
+	}
+	if ( preg_match( '#^https?://[^/]+(/wp-content/(?:uploads|themes|plugins)/.+)$#i', $url, $m ) ) {
+		return rtrim( home_url(), '/' ) . $m[1];
+	}
+	return $url;
+}
+
+/**
  * Read a single theme setting or text value with schema fallback.
  */
 function arab_get_home_option( $key, $fallback = null ) {
@@ -186,7 +199,7 @@ function arab_get_home_option( $key, $fallback = null ) {
 			return '1' === (string) $val;
 		}
 		if ( '' !== trim( (string) $val ) || in_array( $key, array( 'catalog_subtitle', 'footer_note' ), true ) ) {
-			return (string) $val;
+			return 'image' === $def['type'] ? arab_normalize_local_url( (string) $val ) : (string) $val;
 		}
 		return (string) $default;
 	}

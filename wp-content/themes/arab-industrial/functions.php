@@ -62,6 +62,18 @@ function arab_get_whatsapp_buy_url( $product_or_name, $sku = '', $permalink = ''
 	return 'https://wa.me/' . arab_get_whatsapp_number() . '?text=' . rawurlencode( $message );
 }
 
+add_filter( 'wp_get_attachment_url', 'arab_normalize_local_url', 20 );
+add_filter( 'wp_calculate_image_srcset', static function ( $sources ) {
+	if ( is_array( $sources ) ) {
+		foreach ( $sources as &$source ) {
+			if ( isset( $source['url'] ) ) {
+				$source['url'] = arab_normalize_local_url( $source['url'] );
+			}
+		}
+	}
+	return $sources;
+}, 20 );
+
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'arab-fonts', arab_get_selected_google_font_url(), array(), null );
 

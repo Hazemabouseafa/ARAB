@@ -32,12 +32,8 @@ services:
         define('WP_ENVIRONMENT_TYPE', 'production');
         define('DISALLOW_FILE_EDIT', true);
         define('WP_AUTO_UPDATE_CORE', 'minor');
-        if (getenv('SITE_URL') ?: getenv('SERVICE_URL_WORDPRESS')) {
-            define('WP_HOME', rtrim(getenv('SITE_URL') ?: getenv('SERVICE_URL_WORDPRESS'), '/'));
-            define('WP_SITEURL', WP_HOME);
-            if (strpos(WP_HOME, 'https://') === 0) {
-                define('FORCE_SSL_ADMIN', true);
-            }
+        if (file_exists(__DIR__ . '/wp-content/mu-plugins/inc/arab-domain-config.php')) {
+            require_once __DIR__ . '/wp-content/mu-plugins/inc/arab-domain-config.php';
         }
     volumes:
       - wordpress_uploads:/var/www/html/wp-content/uploads
